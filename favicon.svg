@@ -1,5 +1,17 @@
-<svg xmlns="http://w3.org" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#0F0F12"/>
-  <rect x="4" y="4" width="24" height="24" rx="6" fill="#6366F1"/>
-  <path d="M16 9l1.8 5.2L23 16l-5.2 1.8L16 23l-1.8-5.2L9 16l5.2-1.8z" fill="#fff"/>
+<svg xmlns="http://w3.org" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="paneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+  </defs>
+  <!-- Dark Rounded Base -->
+  <rect width="96" height="96" rx="22" fill="#050505"/>
+  
+  <!-- Clean Glass Pane Frame -->
+  <rect x="22" y="22" width="52" height="52" rx="12" fill="none" stroke="url(#paneGrad)" stroke-width="6"/>
+  
+  <!-- Eraser / Magic Sparkle Cutout in Top-Right -->
+  <rect x="52" y="16" width="28" height="28" rx="6" fill="#050505"/>
+  <path d="M66 20 L68.8 27.2 L76 30 L68.8 32.8 L66 40 L63.2 32.8 L56 30 L63.2 27.2 Z" fill="#A5B4FC"/>
 </svg>
