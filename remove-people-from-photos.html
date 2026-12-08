@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remove People &amp; Photobombers From Photos Free | Clearpane</title>
+<meta name="description" content="Erase strangers, tourists, and photobombers from travel and portrait photos free in your browser. 100% private on-device AI with HD PNG download.">
+<meta name="theme-color" content="#050505">
+<link rel="canonical" href="https://clearslate.velmoracreatives.com/remove-people-from-photos.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Clearpane">
+<meta property="og:title" content="Remove People &amp; Photobombers From Photos Free | Clearpane">
+<meta property="og:description" content="Erase strangers, tourists, and photobombers from travel and portrait photos free in your browser. 100% private on-device AI with HD PNG download.">
+<meta property="og:url" content="https://clearslate.velmoracreatives.com/remove-people-from-photos.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Remove People &amp; Photobombers From Photos Free | Clearpane">
+<meta name="twitter:description" content="Erase strangers, tourists, and photobombers from travel and portrait photos free in your browser. 100% private on-device AI with HD PNG download.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Clearpane People Remover","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","url":"https://clearslate.velmoracreatives.com/remove-people-from-photos.html","description":"Erase strangers, tourists, and photobombers from travel and portrait photos free in your browser with local AI inpainting.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I remove people from the background without leaving shadows?","acceptedAnswer":{"@type":"Answer","text":"Paint slightly wider than the person's outline and make sure to include their shoes and any shadow cast onto the ground or wall. This gives the AI full context to rebuild natural pavement, grass, or sand."}},{"@type":"Question","name":"Are my personal and family photos uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Your photos are processed 100% locally inside your browser using an on-device AI model. Your personal portraits never leave your phone or computer."}},{"@type":"Question","name":"What if there is a large crowd in the background?","acceptedAnswer":{"@type":"Answer","text":"Remove people one or two at a time rather than painting across the entire photo in one pass. Working in smaller sections helps the AI match surrounding textures much more naturally."}}]}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="/" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit">
+    <div class="logo" aria-hidden="true"></div><strong>Clearpane</strong>
+  </a>
+  <span class="sub">People &amp; photobomber remover</span>
+  <nav aria-label="Main" style="display:flex;gap:14px;margin-left:18px;font-size:13px">
+    <a href="/remove-watermark.html" style="color:inherit;opacity:.8;text-decoration:none">Watermark Remover</a>
+    <a href="/remove-people-from-photos.html" style="color:inherit;font-weight:600;text-decoration:none">Remove People</a>
+    <a href="/remove-date-stamp.html" style="color:inherit;opacity:.8;text-decoration:none">Date Stamps</a>
+    <a href="/product-photo-cleanup.html" style="color:inherit;opacity:.8;text-decoration:none">Product Photos</a>
+  </nav>
+  <span style="flex:1"></span>
+  <button class="btn" id="sampleBtn">Load sample</button>
+  <button class="btn" id="uploadBtn">Upload photo</button>
+</header>
+
+<main class="work">
+  <nav class="rail" aria-label="Tools">
+    <button class="tool on" id="t-brush" title="Brush (B)" aria-label="Brush tool"><svg viewBox="0 0 24 24"><path d="M9 11.9l8.1-8a2.85 2.85 0 014 4l-8.1 8.1"/><path d="M7 14.9c-1.7 0-3 1.4-3 3 0 1.3-2.500 1.500-2 2 1.100 1.100 2.500 2 4 2 2.200 0 4-1.800 4-4a3 3 0 00-3-3z"/></svg></button>
+    <button class="tool" id="t-box" title="Box select (M)" aria-label="Box selection tool"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3"/></svg></button>
+    <button class="tool" id="t-auto" title="Auto-detect text and overlays" aria-label="Auto-detect"><svg viewBox="0 0 24 24"><path d="M12 3l1.800 4.700L18.500 9.500l-4.700 1.800L12 16l-1.800-4.700L5.500 9.500l4.700-1.800z"/><path d="M19 15l.8 2.200L22 18l-2.200.8L19 21l-.8-2.200L16 18l2.200-.8z"/></svg></button>
+    <span class="sep"></span>
+    <button class="tool" id="t-undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
+    <button class="tool" id="t-clear" title="Clear selection" aria-label="Clear selection"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+  </nav>
+
+  <section class="stage" id="stage">
+    <div class="drop" id="drop">
+      <h1>Remove people &amp; photobombers from photos</h1>
+      <p>Brush over background crowds, strangers, or photobombers and rebuild the scenery 100% locally in your browser.</p>
+      <div class="btns"><button class="btn primary" id="chooseBtn">Choose photo</button><button class="btn" id="sampleBtn2">Load sample image</button></div>
+    </div>
+    <div class="wrap" id="wrap">
+      <canvas id="view"></canvas><canvas id="before"></canvas><canvas id="mask"></canvas>
+      <span class="tag" style="left:12px">Before</span><span class="tag" style="right:12px">After</span>
+      <div class="div"><div class="handle" id="handle" tabindex="0" role="slider" aria-label="Before and after divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">‹ ›</div></div>
+      <div class="ring" id="ring"></div><div class="marq" id="marq"></div><div class="sweep"></div>
+      <div class="proc"><div class="spin"></div><span>Rebuilding the background</span><div class="barw"><i id="bar"></i></div></div>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <div><div class="row"><label for="size">Brush size</label><output id="sizeOut">32 px</output></div><input id="size" type="range" min="5" max="100" value="32"></div>
+    <div><h2>Selection</h2><p id="cover" class="mute" style="margin:0">Nothing selected</p></div>
+    <label class="chk"><input type="checkbox" id="rights"><span>I confirm I own the rights to edit this image</span></label>
+    <div class="actions">
+      <button class="btn primary" id="removeBtn" disabled><span class="bspin"></span><span id="removeLbl">Remove object</span></button>
+      <p id="hint" class="mute small"></p>
+      <button class="btn" id="cmpBtn" disabled>Compare before / after</button>
+      <button class="btn" id="dlBtn" disabled>Download HD (PNG)</button>
+    </div>
+  </aside>
+</main>
+
+<aside class="ad" aria-label="Advertisement"><span class="ad-l">Advertisement</span><div class="ad-box" id="ad-slot-1"></div></aside>
+
+<div class="content">
+  <section class="sec">
+    <h2>How to erase strangers from travel &amp; portrait shots</h2>
+    <p class="lead">Keep the landmark and the lighting without waiting for an empty plaza.</p>
+    <div class="grid g3">
+      <article class="card"><div class="num">1</div><h3>Load your travel photo</h3><p>Open any JPG, PNG, or WebP image directly in your browser. Your personal photos stay private on your device.</p></article>
+      <article class="card"><div class="num">2</div><h3>Paint over the person &amp; shadow</h3><p>Use a medium brush to cover the stranger from head to toe, extending slightly past their shoes to include any ground shadow.</p></article>
+      <article class="card"><div class="num">3</div><h3>Compare &amp; save in HD</h3><p>Click Remove object, inspect the rebuilt background with the before/after slider, and export a clean lossless PNG.</p></article>
+    </div>
+  </section>
+
+  <section class="sec faq">
+    <h2>Removing people FAQ</h2>
+    <details name="faq"><summary>How do I remove people from the background without leaving shadows?</summary><p>Paint slightly wider than the person's outline and make sure to include their shoes and any shadow cast onto the ground or wall. This gives the AI full context to rebuild natural pavement, grass, or sand.</p></details>
+    <details name="faq"><summary>Are my personal and family photos uploaded to a server?</summary><p>No. Your photos are processed 100% locally inside your browser using an on-device AI model. Your personal portraits never leave your phone or computer.</p></details>
+    <details name="faq"><summary>What if there is a large crowd in the background?</summary><p>Remove people one or two at a time rather than painting across the entire photo in one pass. Working in smaller sections helps the AI match surrounding textures much more naturally.</p></details>
+  </section>
+</div>
+
+<footer>
+  <span>© 2026 Clearpane. Photos are processed 100% locally in your browser and never leave your device.</span>
+  <nav aria-label="Footer">
+    <a href="/">Home</a>
+    <a href="/remove-watermark.html">Watermark Remover</a>
+    <a href="/remove-people-from-photos.html">Remove People</a>
+    <a href="/remove-date-stamp.html">Date Stamp Remover</a>
+    <a href="/product-photo-cleanup.html">Product Photo Cleanup</a>
+    <a href="#privacy" data-doc="privacy">Privacy Policy</a>
+    <a href="#terms" data-doc="terms">Terms of Service</a>
+    <a href="#about" data-doc="about">About Clearpane</a>
+    <a href="#contact" data-doc="contact">Contact Us</a>
+  </nav>
+</footer>
+
+<div id="docs" hidden>
+<article id="d-privacy"><h3>Privacy Policy</h3><p><em>Last updated: December 2, 2026</em></p>
+<p>Clearpane (“we”, “us”) provides a web-based tool for removing unwanted objects and blemishes from photos. This policy explains what happens to your information when you use it.</p>
+<h4>Your images</h4><p>Photos you open and the selection masks you paint are processed 100% locally on your device via in-browser AI. When you press <b>Remove object</b>, the on-device AI inpainting model runs directly inside your browser to generate the cleaned result—your photos are never uploaded to any server or third-party AI service. We do not require an account, never receive or store your images, and have no access to the files you edit.</p>
+<h4>Information collected automatically</h4><p>Like most websites, our hosting provider may log standard technical data such as IP address, browser type, device type and pages requested, for security and reliability. We do not ask for your name or contact details unless you email us.</p>
+<h4>Cookies, local storage and caching</h4><p>Your browser caches Clearpane’s pages, scripts, styles, and the open-source AI model locally for fast, offline-ready edits. Cookies set by advertising partners are described below.</p>
+<h4>Advertising</h4><p>We use Google AdSense to show ads in clearly labeled areas below the editor. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and other websites. Google’s use of advertising cookies, including the DoubleClick DART cookie, enables it and its partners to serve ads to you based on your visit to our site and other sites on the internet. You can opt out of personalized advertising at <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a> or at <a href="https://www.aboutads.info" target="_blank" rel="noopener">aboutads.info</a>. Visitors in the EEA, UK and Switzerland may be asked for consent through a consent banner before personalized ads are shown.</p>
+<h4>Children</h4><p>Clearpane is not directed to children under 13, and we do not knowingly collect their personal information.</p>
+<h4>Your choices and contact</h4><p>You may ask us about, or request deletion of, any personal information you have emailed us at support@clearpane.com. We may update this policy and will change the date above when we do.</p></article>
+<article id="d-terms"><h3>Terms of Service</h3><p><em>Last updated: December 2, 2026</em></p>
+<h4>Acceptance</h4><p>By using Clearpane you agree to these terms. If you do not agree, please do not use the service.</p>
+<h4>Acceptable use</h4><p>You may upload and edit only images that you own or have permission to edit. You confirm this each time you remove an object. You may not use Clearpane to remove ownership marks, credits or protective marks from images you have no right to edit, to create misleading or unlawful content, or to process images that are illegal or that depict people without their consent in a harmful way. You may not misuse, overload or attempt to disrupt the service.</p>
+<h4>Intellectual property</h4><p>You keep all rights to your images and the results. Clearpane’s name, design, code and content belong to us and may not be copied without permission. Because all processing happens 100% locally in your browser, Clearpane never receives, hosts, or claims any license over your photos. We respond to valid copyright notices; see Contact Us for how to send one.</p>
+<h4>Service “as is”</h4><p>Clearpane is provided “as is” and “as available” without warranties of any kind. AI results vary and may not be perfect, and we do not guarantee uninterrupted or error-free operation. Keep a copy of your original photos.</p>
+<h4>Limitation of liability</h4><p>To the extent permitted by law, we are not liable for indirect, incidental or consequential damages, or for loss of data, arising from your use of the service.</p>
+<h4>Changes</h4><p>We may update the service or these terms at any time. Continued use means you accept the updated terms. Questions: support@clearpane.com.</p></article>
+<article id="d-about"><h3>About Clearpane</h3>
+<p>Clearpane exists to make photo cleanup fast, simple and respectful of your privacy. Creators, online sellers and everyday photographers should not need expensive software or a design degree to remove a stray object, a dust speck or an old date stamp.</p>
+<p>We build a focused tool: you edit locally in your browser, choose exactly what to remove, and compare the result before you download it. There are no accounts to create and no watermark on your export. Your photos never leave your device—all AI object removal runs privately inside your browser.</p>
+<p>The site is free and supported by clearly labeled ads that never appear over the editor. We keep improving selection tools, quality and speed based on feedback from the people who use it. Tell us what you would like to see next through Contact Us.</p></article>
+<article id="d-contact"><h3>Contact Us</h3>
+<p>Questions, feedback or support requests: <a href="mailto:support@clearpane.com">support@clearpane.com</a></p>
+<form><label class="fld">Your name<input name="name" required autocomplete="name"></label><label class="fld">Your email<input name="email" type="email" required autocomplete="email"></label><label class="fld">Topic<select name="topic"><option>Support</option><option>Feedback</option><option>Business</option><option>Copyright notice</option></select></label><label class="fld">Message<textarea name="message" rows="5" required></textarea></label><button class="btn primary" type="submit">Send message</button><p class="small mute" style="margin-top:10px">This opens your email app with the message ready to send.</p></form>
+<h4>Copyright (DMCA) inquiries</h4><p>If you believe your copyrighted work is being used unlawfully, email <a href="mailto:support@clearpane.com">support@clearpane.com</a> with the subject “Copyright notice” and include: your name and contact details; a description of the work; where the material appears; a statement that you believe in good faith the use is unauthorized; a statement, under penalty of perjury, that your notice is accurate and that you own or are authorized to act for the owner; and your signature. We review valid notices promptly.</p></article>
+</div>
+<dialog id="dlg"><article id="dlgBody"></article><div class="x"><button class="btn" id="dlgClose">Close</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+<script src="https://jsdelivr.net" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>
