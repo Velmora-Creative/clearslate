@@ -2,8 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://clearslate.velmoracreatives.com/</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://clearslate.velmoracreatives.com/remove-watermark.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://clearslate.velmoracreatives.com/remove-people-from-photos.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://clearslate.velmoracreatives.com/remove-date-stamp.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://clearslate.velmoracreatives.com/product-photo-cleanup.html</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
 </urlset>
