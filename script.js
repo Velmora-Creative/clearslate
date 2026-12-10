@@ -216,7 +216,7 @@ async function autoDetect() {
 $('#t-auto').onclick = autoDetect;
 
 /* ---------- 7. Free In-Browser AI Inpainting (LaMa ONNX + 512x512 Smart Crop) ---------- */
-const LAMA_MODEL_URL = 'https://huggingface.co';
+const LAMA_MODEL_URL = 'https://huggingface.co/Carve/LaMa-ONNX/resolve/main/lama_fp32.onnx';
 
 const LAMA_SIZE = 512;
 let lamaSession = null;
@@ -227,7 +227,7 @@ async function getLamaSession() {
   if (lamaSession) return lamaSession;
   if (typeof ort === 'undefined') throw new Error('ONNX Runtime unavailable');
 
-  ort.env.wasm.wasmPaths = 'https://jsdelivr.net';
+  ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/';
   $('#hint').textContent = 'Downloading AI model (one-time ~50 MB)...';
 
   let modelBuffer;
