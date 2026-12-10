@@ -461,22 +461,6 @@ $('#dlBtn').onclick = () => view.toBlob(b => {
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }, 'image/png');
 
-const openDoc = key => {                    // legal pages live in #docs (in the HTML source) and open in the dialog
-  const src = document.getElementById('d-' + key); if (!src) return;
-  $('#dlgBody').innerHTML = src.innerHTML; $('#dlg').showModal(); $('#dlgBody').scrollTop = 0;
-  const f = $('#dlgBody form');
-  if (f) f.onsubmit = e => {                // no backend needed: opens the visitor's email app
-    e.preventDefault(); const v = n => f.elements[n].value.trim();
-    location.href = 'mailto:support@clearpane.com?subject=' + encodeURIComponent('[' + v('topic') + '] ' + v('name')) + '&body=' + encodeURIComponent(v('message') + '\n\nReply to: ' + v('email'));
-    toast('Opening your email app…');
-  };
-};
-document.querySelectorAll('[data-doc]').forEach(a => a.onclick = e => { e.preventDefault(); openDoc(a.dataset.doc); history.replaceState(null, '', '#' + a.dataset.doc); });
-$('#dlgClose').onclick = () => $('#dlg').close();
-$('#dlg').addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));
-if (['privacy', 'terms', 'about', 'contact'].includes(location.hash.slice(1))) openDoc(location.hash.slice(1));
-$('#dlg').addEventListener('click', e => { if (e.target.id === 'dlg') e.target.close(); });
-
 addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); return; }
   if (e.target.tagName === 'INPUT' || e.target.id === 'handle' || !S.has || S.cmp || S.busy) return;
