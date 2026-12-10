@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://clearslate.velmoracreatives.com/sitemap.xml
+Sitemap: https://clearpane.velmoracreatives.com/sitemap.xml
