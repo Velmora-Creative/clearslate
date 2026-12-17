@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remove Text from Image Free – No Upload, Private | Clearpane</title>
+<meta name="description" content="Erase unwanted text, captions, labels, and timestamps from photos and screenshots free in your browser. 100% private local processing—no uploads or blurring.">
+<meta name="theme-color" content="#050505">
+<link rel="canonical" href="https://clearpane.velmoracreatives.com/remove-text-from-image.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Clearpane">
+<meta property="og:title" content="Remove Text from Image Free – No Upload, Private | Clearpane">
+<meta property="og:description" content="Erase unwanted text, captions, labels, and timestamps from photos and screenshots free in your browser. 100% private local processing—no uploads or blurring.">
+<meta property="og:url" content="https://clearpane.velmoracreatives.com/remove-text-from-image.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Remove Text from Image Free – No Upload, Private | Clearpane">
+<meta name="twitter:description" content="Erase unwanted text, captions, labels, and timestamps from photos and screenshots free in your browser. 100% private local processing—no uploads or blurring.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Clearpane Text Remover","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","url":"https://clearpane.velmoracreatives.com/remove-text-from-image.html","description":"Erase unwanted text, captions, labels, and timestamps from photos and screenshots free in your browser with local AI inpainting.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I remove text from an image without blurring the background?","acceptedAnswer":{"@type":"Answer","text":"Open your image in Clearpane, highlight the unwanted words using Auto-Detect, the Box tool (M), or the Brush tool (B), and click Remove object. Clearpane uses context-aware AI inpainting to reconstruct surrounding textures, gradients, and edges cleanly instead of smearing or blurring pixels."}},{"@type":"Question","name":"Can I erase text from a screenshot privately without uploading it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Clearpane runs its neural inpainting model directly inside your browser's local memory. Your screenshots, chat captures, and photos never leave your device and are never uploaded to external servers."}},{"@type":"Question","name":"Does Clearpane work on cursive fonts, signs, and printed labels?","acceptedAnswer":{"@type":"Answer","text":"Yes. While Auto-Detect highlights sharp, high-contrast block text automatically, you can use the adjustable Brush tool (B) to trace over stylized lettering, cursive fonts, street signs, and curved packaging labels for clean removal."}},{"@type":"Question","name":"Is this text remover completely free with no export watermarks?","acceptedAnswer":{"@type":"Answer","text":"Yes. Clearpane is free to use with no account registration, no daily cap on local edits, and every exported HD PNG is 100% watermark-free."}}]}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="/" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit">
+    <div class="logo" aria-hidden="true"></div><strong>Clearpane</strong>
+  </a>
+  <span class="sub">Private in-browser object &amp; blemish remover</span>
+  <nav aria-label="Main" style="display:flex;gap:14px;margin-left:18px;font-size:13px">
+    <a href="remove-text-from-image.html" style="color:inherit;opacity:.8;text-decoration:none">Remove Text</a>
+    <a href="remove-people-from-photos.html" style="color:inherit;opacity:.8;text-decoration:none">Remove People</a>
+    <a href="remove-date-stamp.html" style="color:inherit;opacity:.8;text-decoration:none">Date Stamps</a>
+    <a href="product-photo-cleanup.html" style="color:inherit;opacity:.8;text-decoration:none">Product Photos</a>
+  </nav>
+  <span style="flex:1"></span>
+  <button class="btn" id="sampleBtn">Load sample</button>
+  <button class="btn" id="uploadBtn">Upload photo</button>
+</header>
+
+<main class="work">
+  <nav class="rail" aria-label="Tools">
+    <button class="tool on" id="t-brush" title="Brush (B)" aria-label="Brush tool"><svg viewBox="0 0 24 24"><path d="M9 11.9l8.1-8a2.85 2.85 0 014 4l-8.1 8.1"/><path d="M7 14.9c-1.7 0-3 1.4-3 3 0 1.3-2.500 1.500-2 2 1.100 1.100 2.500 2 4 2 2.200 0 4-1.800 4-4a3 3 0 00-3-3z"/></svg></button>
+    <button class="tool" id="t-box" title="Box select (M)" aria-label="Box selection tool"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3"/></svg></button>
+    <button class="tool" id="t-auto" title="Auto-detect text and overlays" aria-label="Auto-detect"><svg viewBox="0 0 24 24"><path d="M12 3l1.800 4.700L18.500 9.500l-4.700 1.800L12 16l-1.800-4.700L5.500 9.500l4.700-1.800z"/><path d="M19 15l.8 2.200L22 18l-2.200.8L19 21l-.8-2.200L16 18l2.200-.8z"/></svg></button>
+    <span class="sep"></span>
+    <button class="tool" id="t-undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
+    <button class="tool" id="t-clear" title="Clear selection" aria-label="Clear selection"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+  </nav>
+
+  <section class="stage" id="stage">
+    <div class="drop" id="drop">
+      <h1>Remove unwanted text and captions from images</h1>
+      <p>Drop a JPG, PNG, or WebP photo or screenshot to erase text overlays, labels, and stray letters 100% locally in your browser without blurring.</p>
+      <div class="btns"><button class="btn primary" id="chooseBtn">Choose photo</button><button class="btn" id="sampleBtn2">Load sample image</button></div>
+    </div>
+    <div class="wrap" id="wrap">
+      <canvas id="view"></canvas><canvas id="before"></canvas><canvas id="mask"></canvas>
+      <span class="tag" style="left:12px">Before</span><span class="tag" style="right:12px">After</span>
+      <div class="div"><div class="handle" id="handle" tabindex="0" role="slider" aria-label="Before and after divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">‹ ›</div></div>
+      <div class="ring" id="ring"></div><div class="marq" id="marq"></div><div class="sweep"></div>
+      <div class="proc"><div class="spin"></div><span>Rebuilding the background</span><div class="barw"><i id="bar"></i></div></div>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <div><div class="row"><label for="size">Brush size</label><output id="sizeOut">32 px</output></div><input id="size" type="range" min="5" max="100" value="32"></div>
+    <div><h2>Selection</h2><p id="cover" class="mute" style="margin:0">Nothing selected</p></div>
+    <label class="chk"><input type="checkbox" id="rights"><span>I confirm I own the rights to edit this image</span></label>
+    <div class="actions">
+      <button class="btn primary" id="removeBtn" disabled><span class="bspin"></span><span id="removeLbl">Remove object</span></button>
+      <p id="hint" class="mute small"></p>
+      <button class="btn" id="cmpBtn" disabled>Compare before / after</button>
+      <button class="btn" id="dlBtn" disabled>Download HD (PNG)</button>
+    </div>
+  </aside>
+</main>
+
+<aside class="ad" aria-label="Advertisement"><span class="ad-l">Advertisement</span><div class="ad-box" id="ad-slot-1"></div></aside>
+
+<div class="content">
+  <section class="sec">
+    <h2>Erase text from any photo in three steps—100% on-device</h2>
+    <p class="lead">No sign-ups, no cloud uploads, and no background smudging—just fast AI text removal right inside your browser.</p>
+    <div class="grid g3">
+      <article class="card"><div class="num">1</div><h3>Upload photo or screenshot locally</h3><p>Drop any JPG, PNG, or WebP file into the workspace. Your image stays strictly in your browser memory and never touches a server.</p></article>
+      <article class="card"><div class="num">2</div><h3>Highlight text with Brush, Box, or Auto-Detect</h3><p>Tap Auto-Detect to target high-contrast captions automatically, drag a Box around rectangular labels, or paint over curved lettering with the Brush.</p></article>
+      <article class="card"><div class="num">3</div><h3>Rebuild background &amp; download HD PNG</h3><p>Click Remove object to fill in clean surrounding texture without blurring, verify with the before/after slider, and export a lossless PNG.</p></article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Common Ways to Use Clearpane's Free Text Remover</h2>
+    <p class="lead">Designed for creators, sellers, and everyday users who need clean, distraction-free visuals without complex desktop software.</p>
+    <div class="grid g4">
+      <article class="card">
+        <h3>Clean Up Screenshots &amp; Memes</h3>
+        <p>Saved screenshots and meme templates often carry cluttered chat bubbles, outdated captions, or distracting user interface banners. Clearpane lets you highlight unwanted text boxes or floating overlays and reconstruct solid gradients, photos, or textured backdrops behind them—leaving zero blurry smudges or mismatched color patches.</p>
+      </article>
+      <article class="card">
+        <h3>Fix Signs, Posters &amp; Street Photos</h3>
+        <p>Candid travel and street photography can easily be pulled off-balance by bright storefront signs, promotional window posters, or temporary street banners in the background. Use the Brush or Box selection tool to erase distracting background lettering so your main subject stays the clear focal point of the frame.</p>
+      </article>
+      <article class="card">
+        <h3>Prepare Product &amp; Packaging Photos</h3>
+        <p>E-commerce sellers and catalog photographers frequently need clean product visuals before listing items online. Easily remove printed factory batch codes, temporary retail price stickers, or stray packaging labels from bottles, boxes, and studio shots while keeping surface materials and lighting completely natural.</p>
+      </article>
+      <article class="card">
+        <h3>Safe, Private Local Editing</h3>
+        <p>Screenshots and personal photos frequently contain private conversations, account handles, or unreleased project drafts you should never upload to remote cloud servers. Clearpane processes every edit 100% locally inside your web browser—meaning your files stay strictly on your device with instant speed and zero export watermarks.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec faq">
+    <h2>Text removal FAQ</h2>
+    <details name="faq"><summary>How do I remove text from an image without blurring the background?</summary><p>Open your image in Clearpane, highlight the unwanted words using Auto-Detect, the Box tool (M), or the Brush tool (B), and click Remove object. Clearpane uses context-aware AI inpainting to reconstruct surrounding textures, gradients, and edges cleanly instead of smearing or blurring pixels.</p></details>
+    <details name="faq"><summary>Can I erase text from a screenshot privately without uploading it?</summary><p>Yes. Clearpane runs its neural inpainting model directly inside your browser's local memory. Your screenshots, chat captures, and photos never leave your device and are never uploaded to external servers.</p></details>
+    <details name="faq"><summary>Does Clearpane work on cursive fonts, signs, and printed labels?</summary><p>Yes. While Auto-Detect highlights sharp, high-contrast block text automatically, you can use the adjustable Brush tool (B) to trace over stylized lettering, cursive fonts, street signs, and curved packaging labels for clean removal.</p></details>
+    <details name="faq"><summary>Is this text remover completely free with no export watermarks?</summary><p>Yes. Clearpane is free to use with no account registration, no daily cap on local edits, and every exported HD PNG is 100% watermark-free.</p></details>
+  </section>
+</div>
+
+<footer>
+  <span>© 2026 Clearpane. Photos are processed 100% locally in your browser and never leave your device.</span>
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="remove-people-from-photos.html">Remove People</a>
+    <a href="remove-date-stamp.html">Date Stamp Remover</a>
+    <a href="product-photo-cleanup.html">Product Photo Cleanup</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Service</a>
+    <a href="about.html">About Clearpane</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>
